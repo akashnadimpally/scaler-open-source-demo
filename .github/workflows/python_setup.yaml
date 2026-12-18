@@ -1,24 +1,26 @@
-name: Python Setup
+name: python-setup
 
 on: [push]
 
 jobs:
-  setup-and-verify:
+  python-job:
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout repository
-        uses: actions/checkout@v4
+      - uses: actions/checkout@v3
 
-      - name: Set up Python 3.9
+      - name: Setup Python
         uses: actions/setup-python@v4
         with:
           python-version: '3.9'
 
-      - name: Install dependencies
+      - name: Install Dependencies
         run: pip install pytest flake8
 
-      - name: Verify Python, Flake8, and Pytest
-        run: |
-          python --version
-          flake8 --version
-          pytest --version
+      - name: Check Python Version
+        run: python --version
+
+      - name: Flake8 Linting
+        run: flake8 --version
+
+      - name: Pytest Check
+        run: pytest --version
